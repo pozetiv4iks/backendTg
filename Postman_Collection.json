@@ -1,0 +1,570 @@
+{
+  "info": {
+    "name": "NoName Cards API",
+    "description": "Complete API collection for NoName Cards issuing sub-accounts and cards",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3001/api",
+      "type": "string"
+    },
+    {
+      "key": "apiKey",
+      "value": "nnc_0YGtwEeh2oHoLja07rRHNt3NqvmW6jgfg-MliHXY1Q4",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health & Info",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            }
+          }
+        },
+        {
+          "name": "API Info",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/info",
+              "host": ["{{baseUrl}}"],
+              "path": ["info"]
+            }
+          }
+        },
+        {
+          "name": "Get Issuing Programs",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/issuing/programs",
+              "host": ["{{baseUrl}}"],
+              "path": ["issuing", "programs"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sub-accounts",
+      "item": [
+        {
+          "name": "Get All Sub-accounts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/issuing/sub-accounts",
+              "host": ["{{baseUrl}}"],
+              "path": ["issuing", "sub-accounts"]
+            }
+          }
+        },
+        {
+          "name": "Create Sub-account",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"wallet_id\": \"wallet_123\",\n  \"program_id\": \"program_456\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/issuing/sub-accounts",
+              "host": ["{{baseUrl}}"],
+              "path": ["issuing", "sub-accounts"]
+            }
+          }
+        },
+        {
+          "name": "Get Sub-account by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/issuing/sub-accounts/{{subAccountId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["issuing", "sub-accounts", "{{subAccountId}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Sub-account Transactions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/issuing/sub-accounts/{{subAccountId}}/transactions?limit=10&offset=0",
+              "host": ["{{baseUrl}}"],
+              "path": ["issuing", "sub-accounts", "{{subAccountId}}", "transactions"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "offset",
+                  "value": "0"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Withdraw from Sub-account",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 100.50,\n  \"currency\": \"USD\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/issuing/sub-accounts/{{subAccountId}}/withdraw",
+              "host": ["{{baseUrl}}"],
+              "path": ["issuing", "sub-accounts", "{{subAccountId}}", "withdraw"]
+            }
+          }
+        },
+        {
+          "name": "Deposit to Sub-account",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 500.00,\n  \"currency\": \"USD\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/issuing/sub-accounts/{{subAccountId}}/deposit",
+              "host": ["{{baseUrl}}"],
+              "path": ["issuing", "sub-accounts", "{{subAccountId}}", "deposit"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cards",
+      "item": [
+        {
+          "name": "Get All Cards",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/issuing/cards?limit=10&offset=0",
+              "host": ["{{baseUrl}}"],
+              "path": ["issuing", "cards"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "offset",
+                  "value": "0"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Card",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sub_account_id\": \"ee2244b4-257f-4df1-a2e6-ec73ef1f7926\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/issuing/cards",
+              "host": ["{{baseUrl}}"],
+              "path": ["issuing", "cards"]
+            }
+          }
+        },
+        {
+          "name": "Get Card by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/issuing/cards/{{cardId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["issuing", "cards", "{{cardId}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Card",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Card Name\",\n  \"description\": \"Updated description\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/issuing/cards/{{cardId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["issuing", "cards", "{{cardId}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Card",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/issuing/cards/{{cardId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["issuing", "cards", "{{cardId}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Card Sensitive Data",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/issuing/cards/{{cardId}}/sensitive",
+              "host": ["{{baseUrl}}"],
+              "path": ["issuing", "cards", "{{cardId}}", "sensitive"]
+            }
+          }
+        },
+        {
+          "name": "Freeze Card",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/issuing/cards/{{cardId}}/freeze",
+              "host": ["{{baseUrl}}"],
+              "path": ["issuing", "cards", "{{cardId}}", "freeze"]
+            }
+          }
+        },
+        {
+          "name": "Unfreeze Card",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/issuing/cards/{{cardId}}/unfreeze",
+              "host": ["{{baseUrl}}"],
+              "path": ["issuing", "cards", "{{cardId}}", "unfreeze"]
+            }
+          }
+        },
+        {
+          "name": "Get Card Transactions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/issuing/cards/{{cardId}}/transactions?limit=10&offset=0",
+              "host": ["{{baseUrl}}"],
+              "path": ["issuing", "cards", "{{cardId}}", "transactions"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "offset",
+                  "value": "0"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Card Spending Limits",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"daily\": 1000,\n  \"monthly\": 10000,\n  \"yearly\": 100000\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/issuing/cards/{{cardId}}/limits",
+              "host": ["{{baseUrl}}"],
+              "path": ["issuing", "cards", "{{cardId}}", "limits"]
+            }
+          }
+        },
+        {
+          "name": "Deposit to Card",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 250.75,\n  \"currency\": \"USD\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/issuing/cards/{{cardId}}/deposit",
+              "host": ["{{baseUrl}}"],
+              "path": ["issuing", "cards", "{{cardId}}", "deposit"]
+            }
+          }
+        },
+        {
+          "name": "Withdraw from Card",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 50.00,\n  \"currency\": \"USD\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/issuing/cards/{{cardId}}/withdraw",
+              "host": ["{{baseUrl}}"],
+              "path": ["issuing", "cards", "{{cardId}}", "withdraw"]
+            }
+          }
+        },
+        {
+          "name": "Create Balance Card",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sub_account_id\": \"ee2244b4-257f-4df1-a2e6-ec73ef1f7926\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/issuing/cards/balance",
+              "host": ["{{baseUrl}}"],
+              "path": ["issuing", "cards", "balance"]
+            }
+          }
+        },
+        {
+          "name": "Create Prepaid Card",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sub_account_id\": \"ee2244b4-257f-4df1-a2e6-ec73ef1f7926\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/issuing/cards/prepaid",
+              "host": ["{{baseUrl}}"],
+              "path": ["issuing", "cards", "prepaid"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
